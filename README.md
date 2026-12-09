@@ -56,7 +56,7 @@ It only touches listings whose title is a demo title, whose seller is a `@campus
 |---|---|---|
 | `NODE_ENV` | prod | `production` on Render |
 | `PORT` | no | Default 5000 (Render sets it) |
-| `CLIENT_URL` | yes | Allowed frontend origin(s), comma separated, e.g. `https://campus-cart.pages.dev` |
+| `CLIENT_URL` | yes | Allowed frontend origin(s), comma separated, e.g. `https://campus-cart.aryanprakashshinde2.workers.dev,http://localhost:5173` |
 | `MONGODB_URI` | yes | MongoDB / Atlas connection string |
 | `JWT_SECRET` | yes | 32+ random chars (server refuses to boot in production otherwise) |
 | `JWT_EXPIRES_IN` | no | Default `7d` |
@@ -107,7 +107,7 @@ git branch -M main && git remote add origin https://github.com/<you>/campus-cart
 4. Deploy. `client/public/_redirects` makes deep links (e.g. `/products/123`) work on refresh.
 
 ### 6. Connect them (CORS)
-Set Render's `CLIENT_URL` to your Pages URL (`https://<project>.pages.dev`, no trailing slash; comma-separate to add a custom domain) and redeploy the API.
+Set Render's `CLIENT_URL` to `https://campus-cart.aryanprakashshinde2.workers.dev,http://localhost:5173` (no trailing slash) and redeploy the API.
 
 ### 7. Seed demo data (optional)
 Run once from your machine against an empty Atlas database: `MONGODB_URI="<atlas uri>" NODE_ENV=development npm run seed --prefix server`. On a database that has data it refuses to run; `-- --wipe` deletes **all** users, listings, wishlists and reports first. To only refresh demo photos, use `npm run demo-images --prefix server -- --apply` instead.

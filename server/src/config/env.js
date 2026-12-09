@@ -20,7 +20,7 @@ export const env = {
   nodeEnv: process.env.NODE_ENV || 'development',
   isProd,
   port: Number(process.env.PORT) || 5000,
-  clientOrigins: (process.env.CLIENT_URL || 'http://localhost:5173')
+  clientOrigins: required('CLIENT_URL', 'http://localhost:5173')
     .split(',')
     .map((o) => o.trim().replace(/\/$/, ''))
     .filter(Boolean),
